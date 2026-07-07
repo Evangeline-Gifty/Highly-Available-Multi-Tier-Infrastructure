@@ -1,0 +1,6 @@
+[web]
+13.232.57.16 ansible_user=ubuntu ansible_ssh_private_key_file=/home/evan_gif/.ssh/new-proj9.pem
+3.109.144.211 ansible_user=ubuntu ansible_ssh_private_key_file=/home/evan_gif/.ssh/new-proj9.pem
+
+[db_server]
+13.206.102.96 ansible_user=ubuntu ansible_ssh_private_key_file=/home/evan_gif/.ssh/new-proj9.pem

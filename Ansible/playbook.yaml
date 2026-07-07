@@ -1,0 +1,39 @@
+---
+- name: Configure Application Servers
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Update package cache
+      apt:
+        update_cache: yes
+
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Copy application files
+      copy:
+        src: ../app/
+        dest: /home/ubuntu/app/
+
+    - name: Build Docker image
+      command:
+        cmd: docker build -t project9 /home/ubuntu/app
+
+    - name: Remove existing container
+      command:
+        cmd: docker rm -f project9-container
+      ignore_errors: yes
+
+    - name: Run Docker container
+      command:
+        cmd: docker run -d -p 5000:5000 --name project9-container project9

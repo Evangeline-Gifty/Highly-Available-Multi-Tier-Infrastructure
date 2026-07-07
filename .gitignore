@@ -1,0 +1,13 @@
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/terraform.tfstate
+**/terraform.tfstate.*
+terraform.tfstate
+terraform.tfstate.backup
+
+# Sensitive files
+*.pem
+*.key
+*.tfvars
+
